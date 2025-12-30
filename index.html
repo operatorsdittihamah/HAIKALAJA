@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game IPAS Kelas 5 SD</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#0b3d2e;
+    color:white;
+    padding:20px;
+    margin:0;
+}
+
+/* LOGO + EFEK CAHAYA */
+.top-image{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:170px;
+    border-radius:20px;
+    z-index:999;
+    box-shadow:0 0 25px rgba(241,196,15,0.8);
+    animation:glowPulse 2s infinite;
+}
+
+@keyframes glowPulse{
+    0%{box-shadow:0 0 15px rgba(241,196,15,.5),0 0 30px rgba(241,196,15,.4);}
+    50%{box-shadow:0 0 45px rgba(241,196,15,1),0 0 80px rgba(241,196,15,.9);}
+    100%{box-shadow:0 0 15px rgba(241,196,15,.5),0 0 30px rgba(241,196,15,.4);}
+}
+
+.container{max-width:1000px;margin:auto;}
+h1{text-align:center;font-size:36px;}
+
+.question{
+    background:#145a32;
+    padding:22px;
+    margin-bottom:25px;
+    border-radius:15px;
+}
+
+.question p{font-size:24px;}
+.question label{
+    font-size:21px;
+    display:block;
+    margin:6px 0;
+    padding:5px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.correct{background:#1abc9c;color:#003300;font-weight:bold;}
+.wrong{background:#e74c3c;color:white;font-weight:bold;}
+
+button{
+    padding:16px 35px;
+    font-size:22px;
+    background:#f1c40f;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.result{
+    margin-top:40px;
+    padding:28px;
+    background:#1e8449;
+    border-radius:15px;
+    font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="HKL.jpeg" class="top-image" alt="Logo Sekolah">
+
+<div class="container">
+<h1>🎮 HAIKAL GAME IPAS KELAS 5 SD</h1>
+<p style="text-align:center;font-size:21px;">
+Jawaban benar <b>HIJAU</b>, jawaban salah <b>MERAH</b>.
+</p>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+["Ciri utama makhluk hidup adalah …",["Diam","Tidak berubah","Bernapas","Berwarna hijau"],"C"],
+["Tumbuhan membuat makanan sendiri melalui …",["Respirasi","Fotosintesis","Evaporasi","Adaptasi"],"B"],
+["Hewan pemakan tumbuhan disebut …",["Karnivora","Omnivora","Herbivora","Predator"],"C"],
+["Contoh hewan omnivora adalah …",["Sapi","Harimau","Ayam","Kelinci"],"C"],
+["Rantai makanan dimulai dari …",["Konsumen","Pengurai","Produsen","Karnivora"],"C"],
+["Energi yang berasal dari matahari adalah …",["Panas","Bunyi","Gerak","Kimia"],"A"],
+["Kipas angin menggunakan energi …",["Panas","Listrik","Kimia","Gerak"],"B"],
+["Gaya dapat menyebabkan benda …",["Diam","Tidak berubah","Bergerak","Hilang"],"C"],
+["Gaya gravitasi menyebabkan benda …",["Melayang","Jatuh","Berputar","Membeku"],"B"],
+["Magnet menarik benda dari bahan …",["Kayu","Plastik","Besi","Kaca"],"C"],
+["Perubahan wujud cair ke gas disebut …",["Membeku","Mencair","Menguap","Mengembun"],"C"],
+["Es mencair berubah menjadi …",["Uap","Air","Gas","Salju"],"B"],
+["Sampah sisa makanan termasuk …",["Anorganik","B3","Organik","Logam"],"C"],
+["Membuang sampah sembarangan menyebabkan …",["Banjir","Udara segar","Tanah subur","Lingkungan bersih"],"A"],
+["Menanam kembali hutan disebut …",["Irigasi","Reboisasi","Urbanisasi","Eksploitasi"],"B"],
+["Energi yang dapat diperbarui adalah …",["Batu bara","Minyak bumi","Gas alam","Matahari"],"D"],
+["Bumi berputar pada porosnya disebut …",["Revolusi","Rotasi","Orbit","Gravitasi"],"B"],
+["Akibat rotasi bumi adalah …",["Musim","Siang dan malam","Gerhana","Pasang surut"],"B"],
+["Planet tempat manusia hidup adalah …",["Mars","Venus","Bumi","Saturnus"],"C"],
+["Musim hujan di Indonesia terjadi karena angin …",["Muson timur","Muson barat","Darat","Laut"],"B"],
+["Alat pernapasan manusia adalah …",["Jantung","Paru-paru","Hati","Ginjal"],"B"],
+["Bagian tumbuhan tempat fotosintesis adalah …",["Akar","Batang","Daun","Bunga"],"C"],
+["Hewan yang hidup di dua alam disebut …",["Mamalia","Amfibi","Reptil","Aves"],"B"],
+["Contoh perubahan fisika adalah …",["Besi berkarat","Air membeku","Kayu terbakar","Makanan basi"],"B"],
+["Sumber energi panas terbesar di bumi adalah …",["Api","Listrik","Matahari","Kompor"],"C"],
+["Alat ukur suhu adalah …",["Barometer","Termometer","Higrometer","Amperemeter"],"B"],
+["Air laut terasa asin karena mengandung …",["Gula","Garam","Asam","Kapur"],"B"],
+["Benda yang dapat menghantarkan listrik disebut …",["Isolator","Konduktor","Magnet","Elastis"],"B"],
+["Pusat tata surya adalah …",["Bulan","Matahari","Bumi","Mars"],"B"],
+["Lapisan bumi tempat kita hidup adalah …",["Inti","Mantel","Kerak","Magma"],"C"]
+];
+
+let html="";
+questions.forEach((q,i)=>{
+    html+=`<div class="question"><p><b>${i+1}. ${q[0]}</b></p>`;
+    q[1].forEach((o,j)=>{
+        let abcd=["A","B","C","D"][j];
+        html+=`<label id="q${i}${abcd}">
+        <input type="radio" name="q${i}" value="${abcd}">
+        ${abcd}. ${o}</label>`;
+    });
+    html+="</div>";
+});
+document.write(html);
+</script>
+
+<button type="button" onclick="checkScore()">SELESAI</button>
+</form>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+function checkScore(){
+    let score=0;
+    let key="";
+    questions.forEach((q,i)=>{
+        let benar=q[2];
+        let user=document.querySelector(`input[name="q${i}"]:checked`);
+        document.getElementById(`q${i}${benar}`).classList.add("correct");
+        if(user){
+            if(user.value===benar){score++;}
+            else{document.getElementById(`q${i}${user.value}`).classList.add("wrong");}
+        }
+        key+=`${i+1}. ${benar}<br>`;
+    });
+    document.getElementById("result").innerHTML=`
+    <h2>📊 HASIL KUIS</h2>
+    <p><b>Benar:</b> ${score} / ${questions.length}</p>
+    <p><b>Nilai:</b> ${score*3.33}</p>
+    <h3>🔑 Kunci Jawaban</h3>${key}`;
+}
+</script>
+
+</body>
+</html>
